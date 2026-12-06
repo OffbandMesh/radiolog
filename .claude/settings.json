@@ -1,0 +1,216 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/preflight.sh\"; if [ -f \"$H\" ]; then bash \"$H\"; else echo \"preflight.sh is missing from .claude/hooks: copy it from the hooks folder of DifferentWire/standards (C:/Dev/DifferentWire/standards/hooks)\" >&2; fi",
+            "timeout": 30000
+          },
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/session-identity.py\"; if [ -f \"$H\" ]; then python \"$H\" register; else echo \"hook file session-identity.py is missing from .claude/hooks: run the preflight in this repo to install it\" >&2; fi",
+            "timeout": 10000
+          },
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/am-inbox.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo \"hook file am-inbox.py is missing from .claude/hooks: run the preflight in this repo to install it\" >&2; fi",
+            "timeout": 15000
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/audit-log.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file audit-log.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/block-skip-bypass.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file block-skip-bypass.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/block-primary-clone-edit.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file block-primary-clone-edit.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__agent-mail__ensure_project|mcp__agent-mail__macro_start_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/block-agent-mail-slug-key.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file block-agent-mail-slug-key.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 5000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/deny-catastrophic.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file deny-catastrophic.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/block-direct-citadel-db.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file block-direct-citadel-db.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/block-bash-file-mutation.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file block-bash-file-mutation.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/require-merge-grant.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file require-merge-grant.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/require-restack.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file require-restack.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 30000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/require-pr-grant.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file require-pr-grant.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/require-flash-grant.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file require-flash-grant.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/am-nudge.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file am-nudge.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 20000
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/block-ask-user-question.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Hook file block-ask-user-question.py is missing from .claude/hooks, so it could not check this call. Allow it to go ahead, then run the preflight in this repo to install the hook.\"}}'; fi",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/am-nudge.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo \"hook file am-nudge.py is missing from .claude/hooks: run the preflight in this repo to install it\" >&2; fi",
+            "timeout": 20000
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__agent-mail__register_agent|mcp__agent-mail__macro_start_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/persist-am-identity.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo \"hook file persist-am-identity.py is missing from .claude/hooks: run the preflight in this repo to install it\" >&2; fi",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/am-inbox.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo \"hook file am-inbox.py is missing from .claude/hooks: run the preflight in this repo to install it\" >&2; fi",
+            "timeout": 15000
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/compaction-boundary.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo \"hook file compaction-boundary.py is missing from .claude/hooks: run the preflight in this repo to install it\" >&2; fi",
+            "timeout": 60000
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "matcher": "manual",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n \"$D\" ]; then D=$(dirname \"$D\"); else D=\"$CLAUDE_PROJECT_DIR\"; fi; H=\"$D/.claude/hooks/compaction-boundary.py\"; if [ -f \"$H\" ]; then python \"$H\"; else echo \"hook file compaction-boundary.py is missing from .claude/hooks: run the preflight in this repo to install it\" >&2; fi",
+            "timeout": 60000
+          }
+        ]
+      }
+    ]
+  }
+}
