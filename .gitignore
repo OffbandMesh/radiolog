@@ -1,0 +1,63 @@
+# Environment
+.env
+!.env.example
+
+# Claude Code
+.claude/settings.local.json
+.claude/agent-session.json
+.claude/sessions/
+.claude/worktrees/
+.claude/compaction-warnings.log
+CLAUDE.local.md
+STANDARDS.local.md
+
+# Canonical governance artifacts: synced from DifferentWire/standards by preflight.
+# Local/generated; standards is their source of truth. Do NOT track. (standards#249)
+.claude/commands/
+.claude/hooks/
+scripts/llm-consult.py
+scripts/notify.py
+scripts/notify-codes.yaml
+scripts/notify-scenarios.yaml
+
+# radiolog runtime state: never committed. It lives in RADIOLOG_STATE_DIR (default ~/.radiolog).
+# These patterns are a second line of defence in case state is ever written inside a checkout.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+captures/
+logs/
+*.log
+*.jsonl
+radiolog.toml
+!radiolog.example.toml
+denylist*
+!denylist.example.txt
+models/
+*.gguf
+
+# Credentials (if somehow copied into the repo)
+.credentials.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
