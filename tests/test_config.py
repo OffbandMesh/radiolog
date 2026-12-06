@@ -30,6 +30,15 @@ def test_defaults_keep_state_outside_the_checkout():
     assert cfg.llm_url == config.DEFAULT_LLM_URL
 
 
+def test_load_defaults_to_process_environment(monkeypatch, tmp_path):
+    monkeypatch.setenv("RADIOLOG_SERIAL_PORT", "/dev/ttyACM0")
+    monkeypatch.setenv("RADIOLOG_STATE_DIR", str(tmp_path))
+    monkeypatch.delenv("RADIOLOG_LLM_URL", raising=False)
+    cfg = config.load()
+    assert cfg.serial_port == "/dev/ttyACM0"
+    assert cfg.state_dir == tmp_path
+
+
 @pytest.mark.parametrize("value", [None, "", "   "])
 def test_missing_serial_port_fails_loudly(value):
     env = {} if value is None else {"RADIOLOG_SERIAL_PORT": value}
